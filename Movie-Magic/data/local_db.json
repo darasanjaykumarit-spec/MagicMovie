@@ -1,0 +1,1143 @@
+{
+  "users": {
+    "admin@moviemagic.in": {
+      "email": "admin@moviemagic.in",
+      "name": "Theater Admin",
+      "city": "Mumbai",
+      "role": "admin",
+      "password_hash": "scrypt:32768:8:1$Fx2IopXRWJdy9RO1$73b92417a30dc2ab92e456ebc115a230636abd2a0745faf47165a497d319cd8c82c76dd725543c470ddeb6174f3894e16ed39a89537809c5541d46fbf0c62075",
+      "created_at": "2026-12-13T17:02:42.506596+00:00"
+    },
+    "prashanth": {
+      "email": "prashanth",
+      "name": "Prashanth",
+      "city": "Chennai",
+      "role": "user",
+      "password_hash": "scrypt:32768:8:1$1wx8DXwmrwSQZ7w1$e2127fabebb5617d8aa79564661a78bb7956f7e8efee0ea15506297cd54fb5b0a99d061c7dcb6b6f3919c4d554837257e207e5e51a41ab321d6ab778eed2e087",
+      "created_at": "2026-12-13T17:38:36.221260+00:00"
+    },
+    "obito": {
+      "email": "obito",
+      "name": "Obito",
+      "city": "Hyderabad",
+      "role": "user",
+      "password_hash": "scrypt:32768:8:1$6rG40vmUlsHGovKT$bfbd459cae3c5939d3b2461afbd73780c8a5e9737adbb11d1e3f832c90216878a16b5c4bcc0005bea9a1ab83b5d89e754e2eb2c6947b0d79c995ecaee666899e",
+      "created_at": "2026-12-14T16:06:35.744278+00:00"
+    }
+  },
+  "movies": [
+    {
+      "movie_id": "mov-ramayana-part-one",
+      "title": "Ramayana: Part One",
+      "tagline": "The timeless Indian epic brought to the giant screen.",
+      "genre": "Action",
+      "language": "Hindi / Telugu / Tamil",
+      "duration_mins": 195,
+      "rating": "9.3",
+      "certificate": "U",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-11-05",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-ramayana-part-one.jpg",
+      "director": "Nitesh Tiwari",
+      "cast": [
+        "Ranbir Kapoor",
+        "Sai Pallavi",
+        "Yash",
+        "Sunny Deol"
+      ],
+      "description": "Based on Valmiki's epic, Part One chronicles the life of Prince Rama from Ayodhya up to his 14-year exile, crafted on a pan-India theatrical scale.",
+      "featured": true,
+      "palette": [
+        "#2b160c",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-ram-mum-1",
+          "city": "Mumbai",
+          "theater": "PVR ICON: Phoenix Palladium (Lower Parel)",
+          "screen": "IMAX Laser",
+          "date": "Today",
+          "time": "06:15 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-ram-mum-2",
+          "city": "Mumbai",
+          "theater": "INOX Maison: Jio World Plaza (BKC)",
+          "screen": "Maison Luxe 1",
+          "date": "Today",
+          "time": "09:30 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-ram-del-1",
+          "city": "Delhi",
+          "theater": "PVR Select Citywalk (Saket)",
+          "screen": "IMAX Audi 1",
+          "date": "Today",
+          "time": "07:00 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-ram-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR IMAX: VR Bengaluru (Whitefield)",
+          "screen": "IMAX Screen",
+          "date": "Today",
+          "time": "06:45 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-ram-hyd-1",
+          "city": "Hyderabad",
+          "theater": "Prasads Multiplex (Necklace Rd)",
+          "screen": "PCX Large Screen",
+          "date": "Today",
+          "time": "06:00 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": [
+            "G8"
+          ]
+        },
+        {
+          "showtime_id": "st-ram-chn-1",
+          "city": "Chennai",
+          "theater": "PVR Palazzo: Forum Vijaya Mall (Vadapalani)",
+          "screen": "IMAX Audi",
+          "date": "Today",
+          "time": "07:30 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "1zip1rNaNYs",
+      "trailer_url": "https://www.youtube.com/watch?v=1zip1rNaNYs"
+    },
+    {
+      "movie_id": "mov-eetha",
+      "title": "Eetha",
+      "tagline": "The unforgettable story of Tamasha & Lavani legend Vithabai.",
+      "genre": "Drama",
+      "language": "Hindi",
+      "duration_mins": 172,
+      "rating": "8.8",
+      "certificate": "UA 16+",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-12-04",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-eetha.jpg",
+      "director": "Laxman Utekar",
+      "cast": [
+        "Shraddha Kapoor",
+        "Randeep Hooda",
+        "Mohammed Zeeshan Ayyub"
+      ],
+      "description": "A musical biographical drama chronicling the extraordinary stage career and personal struggles of celebrated folk and Lavani artist Vithabai Narayangaonkar.",
+      "featured": false,
+      "palette": [
+        "#2b0b18",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-eet-mum-1",
+          "city": "Mumbai",
+          "theater": "INOX Megaplex: Inorbit Mall (Malad)",
+          "screen": "Insignia 2",
+          "date": "Today",
+          "time": "05:30 PM",
+          "format": "2D",
+          "booked_seats": [
+            "A1"
+          ]
+        },
+        {
+          "showtime_id": "st-eet-mum-2",
+          "city": "Mumbai",
+          "theater": "EROS INOX (Churchgate)",
+          "screen": "Heritage Screen 1",
+          "date": "Today",
+          "time": "08:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-eet-del-1",
+          "city": "Delhi",
+          "theater": "PVR Priya IMAX (Vasant Vihar)",
+          "screen": "Audi 2",
+          "date": "Today",
+          "time": "06:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-eet-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR Nexus Mall (Koramangala)",
+          "screen": "Audi 4",
+          "date": "Tomorrow",
+          "time": "04:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-eet-hyd-1",
+          "city": "Hyderabad",
+          "theater": "PVR Superplex: Inorbit Mall (HITEC City)",
+          "screen": "Luxe 3",
+          "date": "Today",
+          "time": "07:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "t3yMaCNusoU",
+      "trailer_url": "https://www.youtube.com/watch?v=t3yMaCNusoU"
+    },
+    {
+      "movie_id": "mov-maatrubhumi",
+      "title": "Maatrubhumi: May War Rest in Peace",
+      "tagline": "Courage forged at the highest frontier.",
+      "genre": "Action",
+      "language": "Hindi",
+      "duration_mins": 154,
+      "rating": "8.4",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-12-04",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-maatrubhumi.jpg",
+      "director": "Apoorva Lakhia",
+      "cast": [
+        "Salman Khan",
+        "Chitrangada Singh",
+        "Anoop Bikram Shahi"
+      ],
+      "description": "Inspired by the 2020 Galwan Valley standoff, this intense military war drama follows soldiers defending high-altitude Himalayan borders.",
+      "featured": false,
+      "palette": [
+        "#141b29",
+        "#d97706",
+        "#e53955"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-maa-mum-1",
+          "city": "Mumbai",
+          "theater": "PVR ICON: Phoenix Palladium (Lower Parel)",
+          "screen": "Audi 3",
+          "date": "Today",
+          "time": "07:15 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-maa-del-1",
+          "city": "Delhi",
+          "theater": "PVR Vegas Mall (Dwarka)",
+          "screen": "Superplex 1",
+          "date": "Today",
+          "time": "09:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-maa-blr-1",
+          "city": "Bengaluru",
+          "theater": "INOX: Mantri Square (Malleshwaram)",
+          "screen": "Audi 2",
+          "date": "Tomorrow",
+          "time": "06:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-maa-hyd-1",
+          "city": "Hyderabad",
+          "theater": "AMB Cinemas (Gachibowli)",
+          "screen": "Screen 3",
+          "date": "Today",
+          "time": "08:00 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": [
+            "G8"
+          ]
+        }
+      ],
+      "trailer_id": "fA8-gXDoAk8",
+      "trailer_url": "https://www.youtube.com/watch?v=fA8-gXDoAk8"
+    },
+    {
+      "movie_id": "mov-vrushakarma",
+      "title": "Vrushakarma",
+      "tagline": "An ancient secret buried beneath myth awakens.",
+      "genre": "Thriller",
+      "language": "Telugu / Hindi / Tamil",
+      "duration_mins": 170,
+      "rating": "8.9",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-12-04",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-vrushakarma.jpg",
+      "director": "Karthik Varma Dandu",
+      "cast": [
+        "Naga Chaitanya",
+        "Meenakshi Chaudhary",
+        "Jayaram"
+      ],
+      "description": "Written by Sukumar, this supernatural mystery thriller follows a treasure hunter and his companions racing to stop an ancient threat.",
+      "featured": false,
+      "palette": [
+        "#0b2530",
+        "#2ec4b6",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-vru-hyd-1",
+          "city": "Hyderabad",
+          "theater": "AMB Cinemas (Gachibowli)",
+          "screen": "Laser Barco 1",
+          "date": "Today",
+          "time": "06:45 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vru-hyd-2",
+          "city": "Hyderabad",
+          "theater": "Prasads Multiplex (Necklace Rd)",
+          "screen": "Screen 2",
+          "date": "Today",
+          "time": "09:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vru-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR Vega City (Bannerghatta Rd)",
+          "screen": "Audi 5",
+          "date": "Today",
+          "time": "07:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vru-chn-1",
+          "city": "Chennai",
+          "theater": "INOX: Phoenix Marketcity (Velachery)",
+          "screen": "Audi 3",
+          "date": "Today",
+          "time": "08:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vru-mum-1",
+          "city": "Mumbai",
+          "theater": "INOX Megaplex: Inorbit Mall (Malad)",
+          "screen": "Audi 6",
+          "date": "Tomorrow",
+          "time": "05:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "4ssUepEZM9U",
+      "trailer_url": "https://www.youtube.com/watch?v=4ssUepEZM9U"
+    },
+    {
+      "movie_id": "mov-operation-mole",
+      "title": "O.M: Operation Mole",
+      "tagline": "Chapter 1: Udhiram \u2014 Deep undercover across the border forests.",
+      "genre": "Thriller",
+      "language": "Tamil / Telugu / Hindi",
+      "duration_mins": 178,
+      "rating": "9.0",
+      "certificate": "UA 16+",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-11-20",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-operation-mole.jpg",
+      "director": "Rajkumar Periasamy",
+      "cast": [
+        "Dhanush",
+        "Mammootty",
+        "Sai Pallavi",
+        "Sreeleela"
+      ],
+      "description": "A high-stakes spy action thriller following a police officer and her undercover operative infiltrating a massive red sandalwood smuggling syndicate.",
+      "featured": false,
+      "palette": [
+        "#241010",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-om-chn-1",
+          "city": "Chennai",
+          "theater": "PVR Sathyam Cinemas (Royapettah)",
+          "screen": "Sathyam Main",
+          "date": "Today",
+          "time": "06:30 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-om-chn-2",
+          "city": "Chennai",
+          "theater": "INOX: Phoenix Marketcity (Velachery)",
+          "screen": "Insignia 1",
+          "date": "Today",
+          "time": "09:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-om-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR Nexus Mall (Koramangala)",
+          "screen": "Audi 1",
+          "date": "Today",
+          "time": "07:00 PM",
+          "format": "Dolby Atmos",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-om-hyd-1",
+          "city": "Hyderabad",
+          "theater": "PVR Superplex: Inorbit Mall (HITEC City)",
+          "screen": "PXL Screen",
+          "date": "Tomorrow",
+          "time": "06:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-om-mum-1",
+          "city": "Mumbai",
+          "theater": "INOX: R City Mall (Ghatkopar)",
+          "screen": "Audi 2",
+          "date": "Today",
+          "time": "08:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "aGSOpb_6kv8",
+      "trailer_url": "https://www.youtube.com/watch?v=aGSOpb_6kv8"
+    },
+    {
+      "movie_id": "mov-sunrise-reaping",
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "tagline": "Every revolution begins before dawn.",
+      "genre": "Sci-Fi",
+      "language": "English / Hindi",
+      "duration_mins": 158,
+      "rating": "8.6",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-11-20",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-sunrise-reaping.jpg",
+      "director": "Francis Lawrence",
+      "cast": [
+        "Joseph Zada",
+        "Ralph Fiennes",
+        "Jesse Plemons",
+        "Elle Fanning"
+      ],
+      "description": "Set 24 years before the original Hunger Games, this dystopian prequel follows young Haymitch Abernathy during the deadly 50th Quarter Quell.",
+      "featured": false,
+      "palette": [
+        "#1c2541",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-hg-mum-1",
+          "city": "Mumbai",
+          "theater": "INOX Maison: Jio World Plaza (BKC)",
+          "screen": "IMAX Laser",
+          "date": "Today",
+          "time": "06:00 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-hg-del-1",
+          "city": "Delhi",
+          "theater": "PVR Ambience Mall (Gurugram)",
+          "screen": "Director's Cut",
+          "date": "Today",
+          "time": "07:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-hg-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR Vega City (Bannerghatta Rd)",
+          "screen": "IMAX Screen",
+          "date": "Today",
+          "time": "08:30 PM",
+          "format": "IMAX 2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-hg-hyd-1",
+          "city": "Hyderabad",
+          "theater": "AMB Cinemas (Gachibowli)",
+          "screen": "Screen 4",
+          "date": "Tomorrow",
+          "time": "05:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-hg-chn-1",
+          "city": "Chennai",
+          "theater": "PVR Palazzo: Forum Vijaya Mall (Vadapalani)",
+          "screen": "Audi 3",
+          "date": "Today",
+          "time": "06:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "fS35YSjopjE",
+      "trailer_url": "https://www.youtube.com/watch?v=fS35YSjopjE"
+    },
+    {
+      "movie_id": "mov-violent-night-2",
+      "title": "Violent Night 2",
+      "tagline": "Santa's back on the Naughty List.",
+      "genre": "Comedy",
+      "language": "English",
+      "duration_mins": 110,
+      "rating": "8.1",
+      "certificate": "A",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-12-04",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-violent-night-2.jpg",
+      "director": "Tommy Wirkola",
+      "cast": [
+        "David Harbour",
+        "Kristen Bell",
+        "Jared Harris"
+      ],
+      "description": "Santa Claus takes refuge in a bustling mall and teams up with the staff to fend off a ruthless crime boss in this holiday action-comedy sequel.",
+      "featured": false,
+      "palette": [
+        "#2d1018",
+        "#e53955",
+        "#ffd166"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-vn2-mum-1",
+          "city": "Mumbai",
+          "theater": "PVR ICON: Phoenix Palladium (Lower Parel)",
+          "screen": "Audi 5",
+          "date": "Today",
+          "time": "09:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vn2-del-1",
+          "city": "Delhi",
+          "theater": "PVR Select Citywalk (Saket)",
+          "screen": "Audi 4",
+          "date": "Today",
+          "time": "08:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vn2-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR IMAX: VR Bengaluru (Whitefield)",
+          "screen": "Gold 1",
+          "date": "Today",
+          "time": "09:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-vn2-chn-1",
+          "city": "Chennai",
+          "theater": "PVR Sathyam Cinemas (Royapettah)",
+          "screen": "Studio 2",
+          "date": "Tomorrow",
+          "time": "07:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "FmM2giDwLAE",
+      "trailer_url": "https://www.youtube.com/watch?v=FmM2giDwLAE"
+    },
+    {
+      "movie_id": "mov-above-the-below",
+      "title": "Above the Below",
+      "tagline": "Re-entry was only the first impact.",
+      "genre": "Sci-Fi",
+      "language": "English",
+      "duration_mins": 87,
+      "rating": "7.9",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "now_showing",
+      "release_date": "2026-12-04",
+      "release_label": "Now Showing",
+      "thumbnail": "/static/images/posters/mov-above-the-below.jpg",
+      "director": "Idris Elba & Martin Owen",
+      "cast": [
+        "Idris Elba",
+        "Caitlin FitzGerald",
+        "Hero Fiennes Tiffin"
+      ],
+      "description": "Three astronauts face a desperate fight for survival when their spacecraft capsule crash-lands and begins sinking deep into the ocean.",
+      "featured": false,
+      "palette": [
+        "#091e32",
+        "#4cc9f0",
+        "#f5c451"
+      ],
+      "showtimes": [
+        {
+          "showtime_id": "st-atb-mum-1",
+          "city": "Mumbai",
+          "theater": "EROS INOX (Churchgate)",
+          "screen": "Screen 2",
+          "date": "Today",
+          "time": "06:45 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-atb-del-1",
+          "city": "Delhi",
+          "theater": "PVR Priya IMAX (Vasant Vihar)",
+          "screen": "Audi 3",
+          "date": "Today",
+          "time": "07:30 PM",
+          "format": "2D",
+          "booked_seats": []
+        },
+        {
+          "showtime_id": "st-atb-blr-1",
+          "city": "Bengaluru",
+          "theater": "PVR Nexus Mall (Koramangala)",
+          "screen": "Audi 3",
+          "date": "Tomorrow",
+          "time": "05:15 PM",
+          "format": "2D",
+          "booked_seats": []
+        }
+      ],
+      "trailer_id": "aoJnW02WBHE",
+      "trailer_url": "https://www.youtube.com/watch?v=aoJnW02WBHE"
+    },
+    {
+      "movie_id": "mov-avengers-doomsday",
+      "title": "Avengers: Doomsday",
+      "tagline": "Worlds collide when Doctor Doom enters the multiverse.",
+      "genre": "Action",
+      "language": "English / Hindi / Tamil / Telugu",
+      "duration_mins": 165,
+      "rating": "98% Interested",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "upcoming",
+      "release_date": "2026-12-17",
+      "release_label": "In Cinemas Dec 17, 2026",
+      "thumbnail": "/static/images/posters/mov-avengers-doomsday.jpg",
+      "director": "Anthony & Joe Russo",
+      "cast": [
+        "Robert Downey Jr.",
+        "Pedro Pascal",
+        "Vanessa Kirby",
+        "Chris Hemsworth"
+      ],
+      "description": "The Avengers, Wakandans, Fantastic Four, and X-Men unite across universes to confront Robert Downey Jr.'s Doctor Doom amidst the collapse of the multiverse.",
+      "featured": false,
+      "palette": [
+        "#0f2419",
+        "#2ec4b6",
+        "#f5c451"
+      ],
+      "cities": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Delhi",
+        "Chennai"
+      ],
+      "showtimes": [],
+      "trailer_id": "Wb8Tq_HD4E8",
+      "trailer_url": "https://www.youtube.com/watch?v=Wb8Tq_HD4E8"
+    },
+    {
+      "movie_id": "mov-dune-part-three",
+      "title": "Dune: Part Three",
+      "tagline": "The conclusion of Denis Villeneuve's Arrakis trilogy.",
+      "genre": "Sci-Fi",
+      "language": "English / Hindi",
+      "duration_mins": 166,
+      "rating": "96% Interested",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "upcoming",
+      "release_date": "2026-12-18",
+      "release_label": "In Cinemas Dec 18, 2026",
+      "thumbnail": "/static/images/posters/mov-dune-part-three.jpg",
+      "director": "Denis Villeneuve",
+      "cast": [
+        "Timoth\u00e9e Chalamet",
+        "Zendaya",
+        "Anya Taylor-Joy",
+        "Robert Pattinson"
+      ],
+      "description": "Emperor Paul Atreides faces mounting insurgency and haunting visions in the epic finale of Denis Villeneuve's adaptation of Frank Herbert's Dune saga.",
+      "featured": false,
+      "palette": [
+        "#2b1a0c",
+        "#d97706",
+        "#f5c451"
+      ],
+      "cities": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Delhi",
+        "Chennai"
+      ],
+      "showtimes": [],
+      "trailer_id": "3_9vCamtuPY",
+      "trailer_url": "https://www.youtube.com/watch?v=3_9vCamtuPY"
+    },
+    {
+      "movie_id": "mov-king-2026",
+      "title": "King",
+      "tagline": "Christmas Eve's biggest action thriller.",
+      "genre": "Action",
+      "language": "Hindi",
+      "duration_mins": 158,
+      "rating": "97% Interested",
+      "certificate": "UA",
+      "release_year": 2026,
+      "status": "upcoming",
+      "release_date": "2026-12-24",
+      "release_label": "In Cinemas Dec 24, 2026",
+      "thumbnail": "/static/images/posters/mov-king-2026.jpg",
+      "director": "Siddharth Anand",
+      "cast": [
+        "Shah Rukh Khan",
+        "Suhana Khan",
+        "Deepika Padukone",
+        "Abhishek Bachchan"
+      ],
+      "description": "Directed by Siddharth Anand, this stylish action thriller stars Shah Rukh Khan and Suhana Khan in a high-stakes mentor-prot\u00e9g\u00e9 mission.",
+      "featured": false,
+      "palette": [
+        "#1c1218",
+        "#e53955",
+        "#f5c451"
+      ],
+      "cities": [
+        "Mumbai",
+        "Delhi",
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "showtimes": [],
+      "trailer_id": "Uu2QK9Z9X5E",
+      "trailer_url": "https://www.youtube.com/watch?v=Uu2QK9Z9X5E"
+    },
+    {
+      "movie_id": "mov-angry-birds-3",
+      "title": "The Angry Birds Movie 3",
+      "tagline": "New year. Bigger flock. Total chaos.",
+      "genre": "Animation",
+      "language": "English / Hindi",
+      "duration_mins": 102,
+      "rating": "91% Interested",
+      "certificate": "U",
+      "release_year": 2027,
+      "status": "upcoming",
+      "release_date": "2027-01-01",
+      "release_label": "In Cinemas Jan 1, 2027",
+      "thumbnail": "/static/images/posters/mov-angry-birds-3.jpg",
+      "director": "John Rice",
+      "cast": [
+        "Jason Sudeikis",
+        "Josh Gad",
+        "Rachel Bloom",
+        "Danny McBride"
+      ],
+      "description": "Red, Chuck, and Bomb return in a hilarious animated family adventure packed with high-flying mishaps and brand-new allies.",
+      "featured": false,
+      "palette": [
+        "#241418",
+        "#e53955",
+        "#f5c451"
+      ],
+      "cities": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Delhi",
+        "Chennai"
+      ],
+      "showtimes": [],
+      "trailer_id": "a9DB_aUMzME",
+      "trailer_url": "https://www.youtube.com/watch?v=a9DB_aUMzME"
+    },
+    {
+      "movie_id": "mov-beyond-spider-verse",
+      "title": "Spider-Man: Beyond the Spider-Verse",
+      "tagline": "How you wear the mask changes everything.",
+      "genre": "Animation",
+      "language": "English / Hindi / Tamil / Telugu",
+      "duration_mins": 140,
+      "rating": "99% Interested",
+      "certificate": "UA",
+      "release_year": 2027,
+      "status": "upcoming",
+      "release_date": "2027-06-18",
+      "release_label": "In Cinemas Jun 18, 2027",
+      "thumbnail": "/static/images/posters/mov-beyond-spider-verse.jpg",
+      "director": "Bob Persichetti & Justin K. Thompson",
+      "cast": [
+        "Shameik Moore",
+        "Hailee Steinfeld",
+        "Oscar Isaac",
+        "Jharrel Jerome"
+      ],
+      "description": "Stranded in an alternate universe facing the Prowler, Miles Morales races to reunite with Gwen Stacy and stop the Spot in the Spider-Verse trilogy finale.",
+      "featured": false,
+      "palette": [
+        "#16133a",
+        "#e53955",
+        "#4cc9f0"
+      ],
+      "cities": [
+        "Mumbai",
+        "Bengaluru",
+        "Hyderabad",
+        "Delhi",
+        "Chennai"
+      ],
+      "showtimes": [],
+      "trailer_id": "pDFKv81BxFU",
+      "trailer_url": "https://www.youtube.com/watch?v=pDFKv81BxFU"
+    }
+  ],
+  "bookings": {
+    "bkg-d3fe44bb4416": {
+      "booking_id": "bkg-d3fe44bb4416",
+      "booking_code": "MM-BA4037",
+      "user_email": "demo@moviemagic.in",
+      "user_name": "Demo Moviegoer",
+      "movie_id": "mov-solaris-echo",
+      "movie_title": "Solaris Echo",
+      "genre": "Sci-Fi",
+      "poster_motif": "orbit",
+      "palette": [
+        "#1c2541",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtime_id": "st-sol-del-1",
+      "city": "Delhi",
+      "theater": "Select Citywalk Luxe",
+      "screen": "Audi 1",
+      "format": "Dolby Atmos",
+      "date": "Today",
+      "time": "08:30 PM",
+      "seats": [
+        "D7"
+      ],
+      "subtotal": 320,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 349,
+      "status": "CANCELLED",
+      "created_at": "2026-12-13T15:46:13.885794+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-4df6211d7c56",
+        "detail": "Confirmation email simulated for demo@moviemagic.in."
+      },
+      "cancelled_at": "2026-12-13T15:47:35.131036+00:00"
+    },
+    "bkg-1cbaf74888ae": {
+      "booking_id": "bkg-1cbaf74888ae",
+      "booking_code": "MM-72C1DE",
+      "user_email": "demo@moviemagic.in",
+      "user_name": "Demo Moviegoer",
+      "movie_id": "mov-crimson-protocol",
+      "movie_title": "Crimson Protocol",
+      "genre": "Action",
+      "poster_motif": "prism",
+      "palette": [
+        "#2b0912",
+        "#e53955",
+        "#ff9e64"
+      ],
+      "showtime_id": "st-cri-mum-1",
+      "city": "Mumbai",
+      "theater": "Phoenix Gold Class",
+      "screen": "Gold 2",
+      "format": "4DX",
+      "date": "Today",
+      "time": "07:00 PM",
+      "seats": [
+        "C10"
+      ],
+      "subtotal": 240,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 269,
+      "status": "CANCELLED",
+      "created_at": "2026-12-13T15:49:51.310009+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-77a86b0d76b5",
+        "detail": "Confirmation email simulated for demo@moviemagic.in."
+      },
+      "cancelled_at": "2026-12-13T15:50:17.903200+00:00"
+    },
+    "bkg-758a33c88afd": {
+      "booking_id": "bkg-758a33c88afd",
+      "booking_code": "MM-CE9640",
+      "user_email": "demo@moviemagic.in",
+      "user_name": "Demo Moviegoer",
+      "movie_id": "mov-crimson-protocol",
+      "movie_title": "Crimson Protocol",
+      "genre": "Action",
+      "poster_motif": "prism",
+      "palette": [
+        "#2b0912",
+        "#e53955",
+        "#ff9e64"
+      ],
+      "showtime_id": "st-cri-mum-1",
+      "city": "Mumbai",
+      "theater": "Phoenix Gold Class",
+      "screen": "Gold 2",
+      "format": "4DX",
+      "date": "Today",
+      "time": "07:00 PM",
+      "seats": [
+        "B10"
+      ],
+      "subtotal": 220,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 249,
+      "status": "CANCELLED",
+      "created_at": "2026-12-13T15:50:57.776754+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-31f2c7c2dd07",
+        "detail": "Confirmation email simulated for demo@moviemagic.in."
+      },
+      "cancelled_at": "2026-12-13T15:51:31.548220+00:00"
+    },
+    "bkg-911c26b61efa": {
+      "booking_id": "bkg-911c26b61efa",
+      "booking_code": "MM-E4AF9F",
+      "user_email": "demo@moviemagic.in",
+      "user_name": "Demo Moviegoer",
+      "movie_id": "mov-eetha",
+      "movie_title": "Eetha",
+      "genre": "Drama",
+      "thumbnail": "/static/images/posters/mov-eetha.jpg",
+      "poster_motif": "orbit",
+      "palette": [
+        "#2b0b18",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtime_id": "st-eet-mum-1",
+      "city": "Mumbai",
+      "theater": "INOX Megaplex: Inorbit Mall (Malad)",
+      "screen": "Insignia 2",
+      "format": "2D",
+      "date": "Today",
+      "time": "05:30 PM",
+      "seats": [
+        "A1"
+      ],
+      "subtotal": 220,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 249,
+      "status": "CONFIRMED",
+      "created_at": "2026-12-13T16:58:54.494655+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-dacc28ceffac",
+        "detail": "Confirmation email simulated for demo@moviemagic.in."
+      }
+    },
+    "bkg-a7c078758479": {
+      "booking_id": "bkg-a7c078758479",
+      "booking_code": "MM-615DDA",
+      "user_email": "prashanth",
+      "user_name": "Prashanth",
+      "movie_id": "mov-ramayana-part-one",
+      "movie_title": "Ramayana: Part One",
+      "genre": "Action",
+      "thumbnail": "/static/images/posters/mov-ramayana-part-one.jpg",
+      "poster_motif": "orbit",
+      "palette": [
+        "#2b160c",
+        "#e53955",
+        "#f5c451"
+      ],
+      "showtime_id": "st-ram-hyd-1",
+      "city": "Hyderabad",
+      "theater": "Prasads Multiplex (Necklace Rd)",
+      "screen": "PCX Large Screen",
+      "format": "Dolby Atmos",
+      "date": "Today",
+      "time": "06:00 PM",
+      "seats": [
+        "G8"
+      ],
+      "subtotal": 480,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 509,
+      "status": "CONFIRMED",
+      "created_at": "2026-12-13T17:39:25.932947+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-e11144af7032",
+        "detail": "Confirmation email simulated for prashanth."
+      }
+    },
+    "bkg-baf9d0121740": {
+      "booking_id": "bkg-baf9d0121740",
+      "booking_code": "MM-463DBE",
+      "user_email": "obito",
+      "user_name": "Obito",
+      "movie_id": "mov-maatrubhumi",
+      "movie_title": "Maatrubhumi: May War Rest in Peace",
+      "genre": "Action",
+      "thumbnail": "/static/images/posters/mov-maatrubhumi.jpg",
+      "poster_motif": "orbit",
+      "palette": [
+        "#141b29",
+        "#d97706",
+        "#e53955"
+      ],
+      "showtime_id": "st-maa-hyd-1",
+      "city": "Hyderabad",
+      "theater": "AMB Cinemas (Gachibowli)",
+      "screen": "Screen 3",
+      "format": "Dolby Atmos",
+      "date": "Today",
+      "time": "08:00 PM",
+      "seats": [
+        "G8"
+      ],
+      "subtotal": 480,
+      "convenience_fee": 25,
+      "tax_amount": 4,
+      "total_amount": 509,
+      "status": "CONFIRMED",
+      "created_at": "2026-12-14T16:06:44.064651+00:00",
+      "notification": {
+        "delivered": true,
+        "channel": "Amazon SNS (Local Simulation)",
+        "message_id": "local-sns-cb57094d832c",
+        "detail": "Confirmation email simulated for obito."
+      }
+    }
+  },
+  "alerts": {},
+  "snack_orders": {
+    "snk-30df52b96294": {
+      "order_id": "snk-30df52b96294",
+      "booking_id": "snk-30df52b96294",
+      "record_type": "SNACK_ORDER",
+      "order_code": "SNK-AA910",
+      "user_email": "prashanth",
+      "user_name": "Prashanth",
+      "city": "Hyderabad",
+      "theater": "Prasads Multiplex (Necklace Rd)",
+      "screen": "PCX Large Screen",
+      "seat_number": "G8",
+      "delivery_slot": "During Interval",
+      "movie_title": "Ramayana: Part One",
+      "items": [
+        {
+          "snack_id": "snk-peri-fries-combo",
+          "name": "Peri-Peri Fries & Pepsi Combo",
+          "price": 260,
+          "qty": 1
+        }
+      ],
+      "total_amount": 260,
+      "status": "PREPARING",
+      "created_at": "2026-12-13T17:41:14.148921+00:00"
+    },
+    "snk-2af16aaacad4": {
+      "order_id": "snk-2af16aaacad4",
+      "booking_id": "snk-2af16aaacad4",
+      "record_type": "SNACK_ORDER",
+      "order_code": "SNK-C883B",
+      "user_email": "obito",
+      "user_name": "Obito",
+      "city": "Hyderabad",
+      "theater": "AMB Cinemas (Gachibowli)",
+      "screen": "Screen 3",
+      "seat_number": "G8",
+      "delivery_slot": "During Interval",
+      "movie_title": "Maatrubhumi: May War Rest in Peace",
+      "items": [
+        {
+          "snack_id": "snk-cold-brew",
+          "name": "Iced Caramel Cold Coffee",
+          "price": 170,
+          "qty": 1
+        }
+      ],
+      "total_amount": 170,
+      "status": "PREPARING",
+      "created_at": "2026-12-14T16:07:32.225326+00:00"
+    }
+  }
+}

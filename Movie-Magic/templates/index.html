@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% from "partials/poster_art.html" import render_poster %}
+
+{% block title %}Movie Magic — Discover & Book Tickets{% endblock %}
+
+{% block content %}
+{% if featured_movie and not search_query and not active_genre and not active_city %}
+<section class="hero-section">
+  <div class="hero-card">
+    <div>
+      <span class="hero-eyebrow">&#9733; Now Spotlighted &bull; {{ featured_movie.genre }}</span>
+      <h1 class="hero-title">{{ featured_movie.title }}</h1>
+      <p class="hero-tagline">{{ featured_movie.tagline }}</p>
+      <p class="hero-desc">{{ featured_movie.description }}</p>
+
+      <div class="meta-row">
+        <span class="meta-chip rating">&#9733; {{ featured_movie.rating }} / 10</span>
+        <span class="meta-chip">{{ featured_movie.duration_mins }} mins</span>
+        <span class="meta-chip">{{ featured_movie.certificate }}</span>
+        <span class="meta-chip">{{ featured_movie.cities|join(', ') }}</span>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a class="btn btn-primary" href="{{ url_for('movie_detail', movie_id=featured_movie.movie_id) }}">Book Tickets</a>
+        {% if featured_movie.trailer_id %}
+          <button
+            type="button"
+            class="btn btn-outline watch-trailer-btn"
+            data-trailer-id="{{ featured_movie.trailer_id }}"
+            data-trailer-url="{{ featured_movie.trailer_url }}"
+            data-movie-title="{{ featured_movie.title }}"
+          >
+            &#9654; Watch Trailer
+          </button>
+        {% endif %}
+        {% if featured_movie.showtimes %}
+          <a class="btn btn-gold" href="{{ url_for('select_seats', movie_id=featured_movie.movie_id, showtime_id=featured_movie.showtimes[0].showtime_id) }}">
+            Quick Seat Map ({{ featured_movie.showtimes[0].city }})
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-poster-wrap">
+      {{ render_poster(featured_movie, tall=true) }}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="filter-panel" style="margin-top: 1.5rem;">
+  <form class="filter-form" method="get" action="{{ url_for('index') }}">
+    <input
+      type="text"
+      name="q"
+      class="input-field"
+      value="{{ search_query }}"
+      placeholder="Search movies, theaters, directors, or cast..."
+      aria-label="Search movies"
+    />
+
+    <select name="city" class="select-field" aria-label="Filter by city">
+      <option value="">All Cities</option>
+      {% for city in cities %}
+        <option value="{{ city }}" {% if active_city|lower == city|lower %}selected{% endif %}>{{ city }}</option>
+      {% endfor %}
+    </select>
+
+    {% if active_genre %}
+      <input type="hidden" name="genre" value="{{ active_genre }}" />
+    {% endif %}
+
+    <div style="display: flex; gap: 0.5rem;">
+      <button type="submit" class="btn btn-primary">Find Shows</button>
+      {% if active_city or active_genre or search_query %}
+        <a href="{{ url_for('index') }}" class="btn btn-outline">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <div class="genre-pills">
+    <a class="genre-pill {% if not active_genre %}active{% endif %}"
+       href="{{ url_for('index', city=active_city, q=search_query) }}">All Genres</a>
+    {% for genre in genres %}
+      <a class="genre-pill {% if active_genre|lower == genre|lower %}active{% endif %}"
+         href="{{ url_for('index', city=active_city, genre=genre, q=search_query) }}">{{ genre }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2 class="section-title">
+      Now Showing{% if active_city %} in {{ active_city }}{% endif %}{% if active_genre %} &bull; {{ active_genre }}{% endif %}
+    </h2>
+    <span class="section-sub">{{ movies|length }} movie{{ '' if movies|length == 1 else 's' }} available</span>
+  </div>
+
+  {% if movies %}
+    <div class="movies-grid">
+      {% for movie in movies %}
+        <article class="movie-card">
+          <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">
+            {{ render_poster(movie) }}
+          </a>
+          <div class="movie-body">
+            <div class="movie-top">
+              <h3 class="movie-title">
+                <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">{{ movie.title }}</a>
+              </h3>
+              <span class="movie-rating">&#9733; {{ movie.rating }}</span>
+            </div>
+
+            <p class="movie-meta">
+              {{ movie.duration_mins }} mins &bull; Dir. {{ movie.director }}
+            </p>
+            <p class="movie-desc">{{ movie.description }}</p>
+
+            <div class="showtime-pills">
+              {% for st in movie.filtered_showtimes[:3] %}
+                <a class="showtime-pill"
+                   href="{{ url_for('select_seats', movie_id=movie.movie_id, showtime_id=st.showtime_id) }}"
+                   title="{{ st.theater }} ({{ st.booked_count }} {{ 'ticket' if st.booked_count == 1 else 'tickets' }} booked)">
+                  {{ st.city }} &bull; {{ st.time }}
+                </a>
+              {% endfor %}
+            </div>
+
+            <div class="movie-footer">
+              <span class="price-hint">From <strong>&#8377;{{ movie.min_price }}</strong></span>
+              <div style="display: flex; gap: 0.45rem; align-items: center;">
+                {% if movie.trailer_id %}
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm watch-trailer-btn"
+                    data-trailer-id="{{ movie.trailer_id }}"
+                    data-trailer-url="{{ movie.trailer_url }}"
+                    data-movie-title="{{ movie.title }}"
+                  >
+                    &#9654; Trailer
+                  </button>
+                {% endif %}
+                <a class="btn btn-primary btn-sm"
+                   href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">Showtimes</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3 style="margin-top: 0;">No matching shows found</h3>
+      <p>Try clearing your genre or city filter to explore all active screenings.</p>
+      <a class="btn btn-primary" href="{{ url_for('index') }}">Show All Movies</a>
+    </div>
+  {% endif %}
+</section>
+
+<section id="upcoming-movies" style="margin-top: 1.5rem;">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Upcoming Releases</h2>
+      <span class="section-sub">Preview upcoming blockbusters and get notified via SNS when tickets open</span>
+    </div>
+    <a class="btn btn-outline btn-sm" href="{{ url_for('upcoming', city=active_city, genre=active_genre) }}">View All Upcoming &rarr;</a>
+  </div>
+
+  {% if upcoming_movies %}
+    <div class="movies-grid">
+      {% for movie in upcoming_movies %}
+        <article class="movie-card">
+          <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">
+            {{ render_poster(movie) }}
+          </a>
+          <div class="movie-body">
+            <div class="movie-top">
+              <h3 class="movie-title">
+                <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">{{ movie.title }}</a>
+              </h3>
+            </div>
+
+            <p class="movie-meta" style="color: var(--gold); font-weight: 600;">
+              {{ movie.release_label }} &bull; {{ movie.duration_mins }} mins
+            </p>
+            <p class="movie-desc">{{ movie.description }}</p>
+
+            <div class="showtime-pills">
+              {% for city in movie.cities[:3] %}
+                <span class="showtime-pill">{{ city }}</span>
+              {% endfor %}
+              {% if movie.cities|length > 3 %}
+                <span class="showtime-pill">+{{ movie.cities|length - 3 }} more</span>
+              {% endif %}
+            </div>
+
+            <div class="movie-footer">
+              <div style="display: flex; gap: 0.45rem; align-items: center;">
+                <a class="btn btn-outline btn-sm" href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}">Details</a>
+                {% if movie.trailer_id %}
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm watch-trailer-btn"
+                    data-trailer-id="{{ movie.trailer_id }}"
+                    data-trailer-url="{{ movie.trailer_url }}"
+                    data-movie-title="{{ movie.title }}"
+                  >
+                    &#9654; Trailer
+                  </button>
+                {% endif %}
+              </div>
+              {% if movie.movie_id in user_alerts %}
+                <span class="meta-chip" style="border-color: rgba(46,196,182,0.45); color: #8bf0e5;">&#10003; Alert Set</span>
+              {% else %}
+                <form method="post" action="{{ url_for('notify_upcoming', movie_id=movie.movie_id) }}" style="margin: 0;">
+                  <input type="hidden" name="next" value="{{ url_for('index') }}#upcoming-movies" />
+                  <button type="submit" class="btn btn-gold btn-sm">Notify Me</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>No upcoming releases match your current filters.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

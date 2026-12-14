@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Movie Magic — Smart Movie Ticket Booking{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">&#9733;</span>
+        <span class="brand-text">
+          <span class="brand-name">MOVIE MAGIC</span>
+          <span class="brand-sub">Smart Cinema Booking</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Explore Shows</a>
+        <a class="nav-link {% if request.endpoint == 'upcoming' %}active{% endif %}" href="{{ url_for('upcoming') }}">Upcoming</a>
+        <a class="nav-link {% if request.endpoint == 'hall_snacks' %}active{% endif %}" href="{{ url_for('hall_snacks') }}">Hall Snacks</a>
+        {% if current_user %}
+          <a class="nav-link {% if request.endpoint == 'my_bookings' %}active{% endif %}" href="{{ url_for('my_bookings') }}">My Tickets</a>
+          {% if current_user.role == 'admin' %}
+            <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" style="color: var(--gold);" href="{{ url_for('admin_dashboard') }}">Admin</a>
+          {% endif %}
+        {% endif %}
+        <a class="nav-link {% if request.endpoint == 'architecture' %}active{% endif %}" href="{{ url_for('architecture') }}">AWS Stack</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="mode-pill" title="Active Persistence & Notification Mode">
+          {{ 'AWS DynamoDB + SNS' if storage_mode == 'aws-dynamodb' else 'Local Dev Mode' }}
+        </span>
+        {% if current_user %}
+          <span class="user-badge">
+            <span class="user-avatar">{{ current_user.name[:1]|upper }}</span>
+            <span>{{ current_user.name }}</span>
+          </span>
+          <a class="btn btn-outline btn-sm" href="{{ url_for('logout') }}">Sign Out</a>
+        {% else %}
+          <a class="btn btn-outline btn-sm" href="{{ url_for('login') }}">Sign In</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-secondary);">Movie Magic</strong> &mdash; Cloud-ready Smart Movie Ticket Booking System (Flask &bull; boto3 &bull; DynamoDB &bull; SNS &bull; EC2)
+      </div>
+      <div>
+        Active Mode: <strong>{{ storage_mode }}</strong> / <strong>{{ notifier_mode }}</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Trailer Player Modal -->
+  <div id="trailer-modal" class="trailer-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="trailer-modal-title">
+    <div class="trailer-backdrop" data-close-trailer></div>
+    <div class="trailer-dialog">
+      <div class="trailer-header">
+        <div>
+          <span class="hero-eyebrow" style="font-size: 0.68rem;">Official Trailer</span>
+          <h3 id="trailer-modal-title" style="margin: 0.35rem 0 0; font-family: 'Cinzel', Georgia, serif; font-size: 1.25rem;">Movie Trailer</h3>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-close-trailer aria-label="Close trailer">&times; Close</button>
+      </div>
+
+      <div class="trailer-frame-wrap">
+        <iframe
+          id="trailer-iframe"
+          src=""
+          title="Movie Trailer Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div class="trailer-footer">
+        <span style="color: var(--text-muted); font-size: 0.82rem;">
+          Video not playing inside embed? Watch directly on YouTube.
+        </span>
+        <a id="trailer-external-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+          Open on YouTube &#8599;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

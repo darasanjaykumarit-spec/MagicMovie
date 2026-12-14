@@ -1,0 +1,450 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Control Center | Movie Magic{% endblock %}
+
+{% block content %}
+<section style="margin-top: 2rem;">
+  <div class="section-header" style="flex-wrap: wrap;">
+    <div>
+      <span class="hero-eyebrow">&#9733; Admin Control Center</span>
+      <h1 class="hero-title" style="font-size: 2rem; margin: 0.6rem 0 0.25rem;">System Overview &amp; Live Operations</h1>
+      <p style="margin: 0; color: var(--text-secondary);">
+        Real-time visibility across bookings, revenue, showtimes, registered users, release alerts, and SNS dispatches.
+      </p>
+    </div>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+      <a href="#admin-bookings" class="btn btn-outline btn-sm">Bookings ({{ overview.bookings|length }})</a>
+      <a href="#admin-snacks" class="btn btn-outline btn-sm">Hall Snacks ({{ overview.snack_orders|length }})</a>
+      <a href="#admin-showtimes" class="btn btn-outline btn-sm">Showtimes ({{ overview.stats.total_showtimes }})</a>
+      <a href="#admin-users" class="btn btn-outline btn-sm">Users ({{ overview.stats.total_users }})</a>
+      <a href="#admin-sns" class="btn btn-outline btn-sm">SNS Log ({{ notifications|length }})</a>
+    </div>
+  </div>
+
+  <!-- Top KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Confirmed Revenue</div>
+      <div class="kpi-value">&#8377;{{ overview.stats.total_revenue }}</div>
+      <div class="kpi-sub">{{ overview.stats.confirmed_bookings }} confirmed &bull; {{ overview.stats.cancelled_bookings }} cancelled</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Tickets Booked</div>
+      <div class="kpi-value">{{ overview.stats.total_tickets_sold }}</div>
+      <div class="kpi-sub">Active seats across {{ overview.stats.total_showtimes }} showtimes</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Registered Users</div>
+      <div class="kpi-value">{{ overview.stats.total_users }}</div>
+      <div class="kpi-sub">{{ overview.stats.total_alerts }} upcoming release alerts</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Hall Snack Orders</div>
+      <div class="kpi-value">&#8377;{{ overview.stats.snack_revenue }}</div>
+      <div class="kpi-sub">{{ overview.stats.snack_orders_count }} in-hall orders</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Movie Catalog</div>
+      <div class="kpi-value">{{ overview.stats.now_showing_count + overview.stats.upcoming_count }}</div>
+      <div class="kpi-sub">{{ overview.stats.now_showing_count }} Now Showing &bull; {{ overview.stats.upcoming_count }} Upcoming</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-label">Cloud Backend</div>
+      <div class="kpi-value" style="font-size: 1.15rem; margin-top: 0.55rem;">{{ storage_mode }}</div>
+      <div class="kpi-sub">Notifier: {{ notifier_mode }}</div>
+    </div>
+  </div>
+
+  <!-- City & Movie Revenue Breakdown -->
+  <div class="admin-grid-2">
+    <div class="admin-panel" style="margin-bottom: 0;">
+      <h2 style="margin-top: 0; font-size: 1.15rem;">Revenue &amp; Tickets by City</h2>
+      {% if overview.city_stats %}
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>City</th>
+                <th>Bookings</th>
+                <th>Tickets</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in overview.city_stats %}
+                <tr>
+                  <td><strong>{{ row.city }}</strong></td>
+                  <td>{{ row.bookings }}</td>
+                  <td>{{ row.tickets }}</td>
+                  <td style="color: var(--gold); font-weight: 700;">&#8377;{{ row.revenue }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); margin-bottom: 0;">No confirmed bookings yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="admin-panel" style="margin-bottom: 0;">
+      <h2 style="margin-top: 0; font-size: 1.15rem;">Revenue &amp; Tickets by Movie</h2>
+      {% if overview.movie_stats %}
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Movie</th>
+                <th>Bookings</th>
+                <th>Tickets</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in overview.movie_stats %}
+                <tr>
+                  <td><strong>{{ row.title }}</strong></td>
+                  <td>{{ row.bookings }}</td>
+                  <td>{{ row.tickets }}</td>
+                  <td style="color: var(--gold); font-weight: 700;">&#8377;{{ row.revenue }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p style="color: var(--text-muted); margin-bottom: 0;">No confirmed ticket sales yet.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- All Bookings Ledger -->
+  <div id="admin-bookings" class="admin-panel">
+    <div class="section-header" style="margin-bottom: 0.9rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.25rem;">All Bookings Ledger</h2>
+        <span class="section-sub">Every ticket order across all users and cities</span>
+      </div>
+    </div>
+
+    {% if overview.bookings %}
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Customer</th>
+              <th>Movie &amp; Theater</th>
+              <th>Showtime</th>
+              <th>Seats</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>SNS Confirmation</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in overview.bookings %}
+              <tr>
+                <td>
+                  <a href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}"
+                     style="color: var(--gold); font-weight: 700;">{{ b.booking_code }}</a>
+                </td>
+                <td>
+                  <div><strong>{{ b.user_name }}</strong></div>
+                  <div style="color: var(--text-muted); font-size: 0.8rem;">{{ b.user_email }}</div>
+                </td>
+                <td>
+                  <div><strong>{{ b.movie_title }}</strong></div>
+                  <div style="color: var(--text-secondary); font-size: 0.8rem;">{{ b.theater }}, {{ b.city }}</div>
+                </td>
+                <td>{{ b.date }} &bull; {{ b.time }}</td>
+                <td><strong>{{ b.seats|join(', ') }}</strong> ({{ b.seats|length }})</td>
+                <td style="color: var(--gold); font-weight: 700;">&#8377;{{ b.total_amount }}</td>
+                <td>
+                  <span class="status-badge {% if b.status == 'CONFIRMED' %}status-confirmed{% else %}status-cancelled{% endif %}">
+                    {{ b.status }}
+                  </span>
+                </td>
+                <td style="font-size: 0.78rem; color: var(--text-secondary);">
+                  {% if b.notification %}
+                    {{ b.notification.channel }}<br />
+                    <code>{{ b.notification.message_id or 'N/A' }}</code>
+                  {% else %}
+                    <span style="color: var(--text-muted);">Pending</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if b.status == 'CONFIRMED' %}
+                    <form method="post" action="{{ url_for('admin_cancel_booking', booking_id=b.booking_id) }}" style="margin: 0;">
+                      <button type="submit" class="btn btn-danger-ghost btn-sm"
+                              onclick="return confirm('Cancel booking {{ b.booking_code }} and release seats?')">
+                        Cancel
+                      </button>
+                    </form>
+                  {% else %}
+                    <span style="color: var(--text-muted); font-size: 0.78rem;">Released</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); margin-bottom: 0;">No bookings have been placed yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- Hall Snack Orders -->
+  <div id="admin-snacks" class="admin-panel">
+    <div class="section-header" style="margin-bottom: 0.9rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.25rem;">Hall Snack Orders</h2>
+        <span class="section-sub">Live food &amp; beverage orders placed for in-hall seat delivery</span>
+      </div>
+    </div>
+
+    {% if overview.snack_orders %}
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order Code</th>
+              <th>Customer</th>
+              <th>Hall &amp; Seat</th>
+              <th>Delivery Timing</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for o in overview.snack_orders %}
+              <tr>
+                <td><strong>{{ o.order_code }}</strong></td>
+                <td>
+                  <div><strong>{{ o.user_name }}</strong></div>
+                  <div style="color: var(--text-muted); font-size: 0.8rem;">{{ o.user_email }}</div>
+                </td>
+                <td>
+                  <div><strong>{{ o.theater }}</strong> ({{ o.city }})</div>
+                  <div style="color: var(--gold); font-size: 0.82rem;">{{ o.screen }} &bull; Seat {{ o.seat_number }}</div>
+                </td>
+                <td>{{ o.delivery_slot }}</td>
+                <td style="font-size: 0.84rem;">
+                  {% for it in o['items'] %}{{ it.qty }}&times; {{ it.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+                </td>
+                <td style="color: var(--gold); font-weight: 700;">&#8377;{{ o.total_amount }}</td>
+                <td>
+                  <span class="status-badge {% if o.status == 'DELIVERED' %}status-confirmed{% else %}meta-chip rating{% endif %}">
+                    {{ o.status }}
+                  </span>
+                </td>
+                <td>
+                  {% if o.status != 'DELIVERED' %}
+                    <form method="post" action="{{ url_for('admin_deliver_snack', order_id=o.order_id) }}" style="margin: 0;">
+                      <button type="submit" class="btn btn-outline btn-sm">Mark Delivered</button>
+                    </form>
+                  {% else %}
+                    <span style="color: var(--text-muted); font-size: 0.78rem;">Completed</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); margin-bottom: 0;">No hall snack orders placed yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- Showtimes & Add Showtime -->
+  <div id="admin-showtimes" class="admin-panel">
+    <div class="section-header" style="margin-bottom: 1rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.25rem;">Showtimes &amp; Live Ticket Counts</h2>
+        <span class="section-sub">Add new screenings or inspect booked seats per theater</span>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('admin_add_showtime') }}"
+          style="padding: 1rem; border-radius: var(--radius-sm); background: var(--bg-navy); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+      <div style="font-weight: 700; margin-bottom: 0.65rem; color: var(--gold); font-size: 0.9rem;">+ Add New Showtime</div>
+      <div class="admin-form-grid">
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Movie</label>
+          <select name="movie_id" class="select-field" required>
+            {% for m in overview.movies %}
+              <option value="{{ m.movie_id }}">{{ m.title }} ({{ m.status }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">City</label>
+          <select name="city" class="select-field" required>
+            {% for c in cities %}
+              <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Theater</label>
+          <input name="theater" type="text" class="input-field" placeholder="e.g. PVR ICON Palladium" required />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Screen</label>
+          <input name="screen" type="text" class="input-field" value="Audi 1" />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Date</label>
+          <input name="date" type="text" class="input-field" value="Today" />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Time</label>
+          <input name="time" type="text" class="input-field" placeholder="e.g. 10:15 PM" required />
+        </div>
+        <div>
+          <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.25rem;">Format</label>
+          <input name="format" type="text" class="input-field" value="IMAX 2D" />
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Add Showtime</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Movie</th>
+            <th>City</th>
+            <th>Theater &amp; Screen</th>
+            <th>Slot</th>
+            <th>Tickets Booked</th>
+            <th>Booked Seats</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in overview.movies %}
+            {% for st in m.showtimes %}
+              <tr>
+                <td><strong>{{ m.title }}</strong></td>
+                <td>{{ st.city }}</td>
+                <td>{{ st.theater }} <span style="color: var(--text-muted);">({{ st.screen }} &bull; {{ st.format }})</span></td>
+                <td>{{ st.date }} &bull; {{ st.time }}</td>
+                <td>
+                  <span class="meta-chip" style="border-color: rgba(46,196,182,0.4); color: #8bf0e5;">
+                    {{ st.booked_count }} {{ 'ticket' if st.booked_count == 1 else 'tickets' }} booked
+                  </span>
+                </td>
+                <td style="font-size: 0.82rem; color: var(--gold);">
+                  {{ st.booked_seats|join(', ') if st.booked_seats else '—' }}
+                </td>
+              </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Registered Users & Release Alerts -->
+  <div id="admin-users" class="admin-panel">
+    <div class="section-header" style="margin-bottom: 0.9rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.25rem;">Registered Users &amp; Upcoming Alerts</h2>
+        <span class="section-sub">All accounts, preferred cities, ticket spend, and release subscriptions</span>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>City</th>
+            <th>Bookings</th>
+            <th>Total Spend</th>
+            <th>Release Alerts</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in overview.users %}
+            <tr>
+              <td><strong>{{ u.name }}</strong></td>
+              <td>{{ u.email }}</td>
+              <td>
+                <span class="status-badge {% if u.role == 'admin' %}status-confirmed{% else %}status-cancelled{% endif %}">
+                  {{ u.role|upper }}
+                </span>
+              </td>
+              <td>{{ u.city }}</td>
+              <td>{{ u.bookings_count }}</td>
+              <td style="color: var(--gold);">&#8377;{{ u.total_spend }}</td>
+              <td style="font-size: 0.82rem; color: var(--text-secondary);">
+                {{ u.alert_titles|join(', ') if u.alert_titles else 'None' }}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SNS Notification Outbox -->
+  <div id="admin-sns" class="admin-panel">
+    <div class="section-header" style="margin-bottom: 0.9rem;">
+      <div>
+        <h2 style="margin: 0; font-size: 1.25rem;">SNS Notification Dispatch Log</h2>
+        <span class="section-sub">
+          {% if storage_mode == 'aws-dynamodb' %}
+            Live Amazon SNS publishes directly to your configured topic ARN.
+          {% else %}
+            Recent simulated Amazon SNS email payloads stored in <code>data/sns_outbox.json</code>.
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    {% if notifications %}
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Message ID</th>
+              <th>Recipient</th>
+              <th>Subject</th>
+              <th>Summary</th>
+              <th>Sent At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for n in notifications %}
+              <tr>
+                <td><code>{{ n.message_id }}</code></td>
+                <td>{{ n.to_email }}</td>
+                <td><strong>{{ n.subject }}</strong></td>
+                <td style="color: var(--text-secondary); font-size: 0.82rem;">{{ n.body }}</td>
+                <td style="font-size: 0.78rem; color: var(--text-muted);">{{ n.sent_at[:19]|replace('T', ' ') }} UTC</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color: var(--text-muted); margin-bottom: 0;">No SNS notifications recorded yet.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

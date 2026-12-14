@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Tickets | Movie Magic{% endblock %}
+
+{% block content %}
+<section style="margin-top: 2rem;">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">My Booked Tickets</h1>
+      <span class="section-sub">Signed in as {{ current_user.email }}</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('index') }}">+ Book Another Show</a>
+  </div>
+
+  {% if bookings %}
+    <div style="display: grid; gap: 1rem;">
+      {% for b in bookings %}
+        <div class="booking-item">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+              <strong style="font-size: 1.12rem;">{{ b.movie_title }}</strong>
+              <span class="status-badge {% if b.status == 'CONFIRMED' %}status-confirmed{% else %}status-cancelled{% endif %}">
+                {{ b.status }}
+              </span>
+              <span class="meta-chip">{{ b.booking_code }}</span>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.35rem;">
+              {{ b.theater }}, {{ b.city }} ({{ b.screen }}) &bull; {{ b.date }} at {{ b.time }}
+            </div>
+            <div style="color: var(--gold); font-size: 0.88rem; margin-top: 0.25rem;">
+              Seats: <strong>{{ b.seats|join(', ') }}</strong> &bull; Total: &#8377;{{ b.total_amount }}
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.6rem; align-items: center;">
+            <a class="btn btn-outline btn-sm" href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}">View Pass</a>
+            {% if b.status == 'CONFIRMED' %}
+              <a class="btn btn-gold btn-sm" href="{{ url_for('hall_snacks', booking_id=b.booking_id) }}">Order Snacks</a>
+              <form method="post" action="{{ url_for('cancel_booking', booking_id=b.booking_id) }}" style="margin: 0;">
+                <button type="submit" class="btn btn-danger-ghost btn-sm"
+                        onclick="return confirm('Cancel this booking and release seats?')">
+                  Cancel
+                </button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h3 style="margin-top: 0;">No bookings yet</h3>
+      <p>Pick a movie and select your favorite seats to receive instant confirmation.</p>
+      <a class="btn btn-primary" href="{{ url_for('index') }}">Browse Movies</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

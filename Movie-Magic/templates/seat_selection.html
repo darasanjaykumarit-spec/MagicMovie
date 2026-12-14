@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Select Seats — {{ movie.title }} | Movie Magic{% endblock %}
+
+{% block content %}
+<div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+  <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="btn btn-outline btn-sm">&larr; Change Showtime</a>
+  <div style="display: flex; align-items: center; gap: 0.75rem;">
+    <span id="live-booked-count" class="meta-chip" style="border-color: rgba(46,196,182,0.4); color: #8bf0e5;">
+      {{ showtime.booked_count }} {{ 'ticket' if showtime.booked_count == 1 else 'tickets' }} booked
+    </span>
+    <button type="button" id="refresh-seats-btn" class="btn btn-outline btn-sm">Refresh Live Availability</button>
+  </div>
+</div>
+
+<div class="booking-layout">
+  <section class="theater-panel">
+    <div style="margin-bottom: 1.25rem;">
+      <h1 style="font-family: 'Cinzel', Georgia, serif; margin: 0 0 0.25rem; font-size: 1.55rem;">{{ movie.title }}</h1>
+      <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+        {{ showtime.theater }}, {{ showtime.city }} &bull; {{ showtime.screen }} &bull; {{ showtime.date }} at <strong style="color: var(--gold);">{{ showtime.time }}</strong> ({{ showtime.format }})
+      </p>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-arc"></div>
+      <div class="screen-label">All Eyes This Way &mdash; Cinema Screen</div>
+    </div>
+
+    <div class="seat-legend">
+      <span class="legend-item"><span class="seat-swatch available"></span> Standard / Premium</span>
+      <span class="legend-item"><span class="seat-swatch vip"></span> VIP Recliner</span>
+      <span class="legend-item"><span class="seat-swatch selected"></span> Selected</span>
+      <span class="legend-item"><span class="seat-swatch booked"></span> Booked</span>
+    </div>
+
+    <div class="seat-map-scroll">
+      <div
+        id="seat-grid"
+        class="seat-grid"
+        data-fee-per-ticket="{{ convenience_fee }}"
+        data-tax-rate="{{ tax_rate }}"
+        data-availability-url="{{ url_for('api_seat_availability', movie_id=movie.movie_id, showtime_id=showtime.showtime_id) }}"
+      >
+        {% for r in seat_rows %}
+          <div class="seat-row">
+            <span class="row-label">{{ r.row }}</span>
+
+            {% for num in range(1, 7) %}
+              {% set seat_id = r.row ~ num %}
+              {% set is_booked = seat_id in booked_seats %}
+              <button
+                type="button"
+                class="seat-btn tier-{{ r.tier|lower }} {% if is_booked %}booked{% endif %}"
+                data-seat="{{ seat_id }}"
+                data-price="{{ r.price }}"
+                data-tier="{{ r.tier }}"
+                title="{{ seat_id }} &bull; {{ r.tier }} (&#8377;{{ r.price }})"
+                {% if is_booked %}disabled{% endif %}
+              >
+                {{ num }}
+              </button>
+            {% endfor %}
+
+            <span aria-hidden="true"></span>
+
+            {% for num in range(7, seats_per_row + 1) %}
+              {% set seat_id = r.row ~ num %}
+              {% set is_booked = seat_id in booked_seats %}
+              <button
+                type="button"
+                class="seat-btn tier-{{ r.tier|lower }} {% if is_booked %}booked{% endif %}"
+                data-seat="{{ seat_id }}"
+                data-price="{{ r.price }}"
+                data-tier="{{ r.tier }}"
+                title="{{ seat_id }} &bull; {{ r.tier }} (&#8377;{{ r.price }})"
+                {% if is_booked %}disabled{% endif %}
+              >
+                {{ num }}
+              </button>
+            {% endfor %}
+
+            <span class="row-tier">{{ r.tier }} &bull; &#8377;{{ r.price }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <aside class="summary-panel">
+    <h2 style="margin: 0 0 0.35rem; font-size: 1.2rem;">Booking Summary</h2>
+    <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">
+      Select up to 8 seats. Instant confirmation sent via {{ 'Amazon SNS' if storage_mode == 'aws-dynamodb' else 'SNS Notification Service' }}.
+    </p>
+
+    <div id="selected-seats-tags" class="selected-tags"></div>
+    <div id="seat-limit-notice" style="color: #ff8095; font-size: 0.82rem; min-height: 1.1rem;"></div>
+
+    <div class="summary-line">
+      <span>Tickets (<span id="summary-seat-count">0</span>)</span>
+      <span id="summary-subtotal">&#8377;0</span>
+    </div>
+    <div class="summary-line">
+      <span>Convenience Fee (&#8377;{{ convenience_fee }}/seat)</span>
+      <span id="summary-fee">&#8377;0</span>
+    </div>
+    <div class="summary-line">
+      <span>GST (18% on fee)</span>
+      <span id="summary-tax">&#8377;0</span>
+    </div>
+    <div class="summary-total">
+      <span>Total Payable</span>
+      <span id="summary-total">&#8377;0</span>
+    </div>
+
+    <form method="post" action="{{ url_for('select_seats', movie_id=movie.movie_id, showtime_id=showtime.showtime_id) }}" style="margin-top: 1.25rem;">
+      <input type="hidden" id="selected-seats-input" name="selected_seats" value="" />
+      {% if current_user %}
+        <button type="submit" id="confirm-booking-btn" class="btn btn-primary" style="width: 100%;" disabled>
+          Confirm &amp; Book Tickets
+        </button>
+        <p style="margin: 0.7rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-align: center;">
+          Confirmation will be sent to <strong>{{ current_user.email }}</strong>
+        </p>
+      {% else %}
+        <a class="btn btn-gold" style="width: 100%;"
+           href="{{ url_for('login', next=url_for('select_seats', movie_id=movie.movie_id, showtime_id=showtime.showtime_id)) }}">
+          Sign In to Confirm Booking
+        </a>
+        <p style="margin: 0.7rem 0 0; font-size: 0.78rem; color: var(--text-muted); text-align: center;">
+          New here? <a href="{{ url_for('register') }}" style="color: var(--gold); text-decoration: underline;">Create your profile</a>
+        </p>
+      {% endif %}
+    </form>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+[
+  {
+    "message_id": "local-sns-dac214187eaf",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-14T16:07:32.238023+00:00",
+    "to_email": "obito",
+    "subject": "Movie Magic Hall Snacks Order SNK-C883B",
+    "body": "Hi Obito, your hall snacks (1x Iced Caramel Cold Coffee) will be delivered to AMB Cinemas (Gachibowli) (Screen 3, Seat G8) (During Interval). Total: INR 170.",
+    "order_id": "snk-2af16aaacad4"
+  },
+  {
+    "message_id": "local-sns-cb57094d832c",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-14T16:06:44.075193+00:00",
+    "to_email": "obito",
+    "subject": "Movie Magic Ticket Confirmed: Maatrubhumi: May War Rest in Peace (MM-463DBE)",
+    "body": "Hi Obito, your seats [G8] for Maatrubhumi: May War Rest in Peace at AMB Cinemas (Gachibowli) (Hyderabad) on Today at 08:00 PM are confirmed. Total: INR 509.",
+    "booking_id": "bkg-baf9d0121740"
+  },
+  {
+    "message_id": "local-sns-054baebe8bd4",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T17:41:14.155192+00:00",
+    "to_email": "prashanth",
+    "subject": "Movie Magic Hall Snacks Order SNK-AA910",
+    "body": "Hi Prashanth, your hall snacks (1x Peri-Peri Fries & Pepsi Combo) will be delivered to Prasads Multiplex (Necklace Rd) (PCX Large Screen, Seat G8) (During Interval). Total: INR 260.",
+    "order_id": "snk-30df52b96294"
+  },
+  {
+    "message_id": "local-sns-e11144af7032",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T17:39:25.940068+00:00",
+    "to_email": "prashanth",
+    "subject": "Movie Magic Ticket Confirmed: Ramayana: Part One (MM-615DDA)",
+    "body": "Hi Prashanth, your seats [G8] for Ramayana: Part One at Prasads Multiplex (Necklace Rd) (Hyderabad) on Today at 06:00 PM are confirmed. Total: INR 509.",
+    "booking_id": "bkg-a7c078758479"
+  },
+  {
+    "message_id": "local-sns-dacc28ceffac",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T16:58:54.504284+00:00",
+    "to_email": "demo@moviemagic.in",
+    "subject": "Movie Magic Ticket Confirmed: Eetha (MM-E4AF9F)",
+    "body": "Hi Demo Moviegoer, your seats [A1] for Eetha at INOX Megaplex: Inorbit Mall (Malad) (Mumbai) on Today at 05:30 PM are confirmed. Total: INR 249.",
+    "booking_id": "bkg-911c26b61efa"
+  },
+  {
+    "message_id": "local-sns-31f2c7c2dd07",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T15:50:57.780573+00:00",
+    "to_email": "demo@moviemagic.in",
+    "subject": "Movie Magic Ticket Confirmed: Crimson Protocol (MM-CE9640)",
+    "body": "Hi Demo Moviegoer, your seats [B10] for Crimson Protocol at Phoenix Gold Class (Mumbai) on Today at 07:00 PM are confirmed. Total: INR 249.",
+    "booking_id": "bkg-758a33c88afd"
+  },
+  {
+    "message_id": "local-sns-77a86b0d76b5",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T15:49:51.314181+00:00",
+    "to_email": "demo@moviemagic.in",
+    "subject": "Movie Magic Ticket Confirmed: Crimson Protocol (MM-72C1DE)",
+    "body": "Hi Demo Moviegoer, your seats [C10] for Crimson Protocol at Phoenix Gold Class (Mumbai) on Today at 07:00 PM are confirmed. Total: INR 269.",
+    "booking_id": "bkg-1cbaf74888ae"
+  },
+  {
+    "message_id": "local-sns-4df6211d7c56",
+    "channel": "Amazon SNS (Local Simulation)",
+    "sent_at": "2026-12-13T15:46:13.892028+00:00",
+    "to_email": "demo@moviemagic.in",
+    "subject": "Movie Magic Ticket Confirmed: Solaris Echo (MM-BA4037)",
+    "body": "Hi Demo Moviegoer, your seats [D7] for Solaris Echo at Select Citywalk Luxe (Delhi) on Today at 08:30 PM are confirmed. Total: INR 349.",
+    "booking_id": "bkg-d3fe44bb4416"
+  }
+]

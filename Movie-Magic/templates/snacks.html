@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Order Hall Snacks | Movie Magic{% endblock %}
+
+{% block content %}
+<section style="margin-top: 2rem;">
+  <span class="hero-eyebrow">&#9733; In-Hall Seat Delivery</span>
+  <h1 class="hero-title" style="font-size: 2.1rem; margin: 0.65rem 0 0.35rem;">Order Snacks to Your Seat</h1>
+  <p class="hero-desc">
+    Skip the interval rush &mdash; choose fresh popcorn, combos, and chilled beverages delivered directly to your hall seat before the show or during intermission.
+  </p>
+</section>
+
+<form method="post" action="{{ url_for('hall_snacks') }}" id="snacks-order-form">
+  <div class="booking-layout">
+    <!-- Snack Menu Grid -->
+    <section>
+      <div class="snacks-grid">
+        {% for item in snack_menu %}
+          <article class="snack-card" data-snack-id="{{ item.snack_id }}" data-price="{{ item.price }}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem;">
+              <span class="meta-chip" style="font-size: 0.72rem;">{{ item.category }} &bull; {{ item.size }}</span>
+              <span class="veg-dot" title="Vegetarian">&#9679;</span>
+            </div>
+
+            <h3 style="margin: 0.65rem 0 0.3rem; font-size: 1.06rem;">{{ item.name }}</h3>
+            <p style="margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.85rem; flex: 1;">
+              {{ item.description }}
+            </p>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+              <strong style="color: var(--gold); font-size: 1.05rem;">&#8377;{{ item.price }}</strong>
+
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn qty-minus" aria-label="Decrease {{ item.name }}">&minus;</button>
+                <input
+                  type="number"
+                  name="qty_{{ item.snack_id }}"
+                  class="qty-input"
+                  value="0"
+                  min="0"
+                  max="10"
+                  readonly
+                  aria-label="Quantity for {{ item.name }}"
+                />
+                <button type="button" class="qty-btn qty-plus" aria-label="Increase {{ item.name }}">+</button>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Delivery Details & Order Summary -->
+    <aside class="summary-panel">
+      <h2 style="margin: 0 0 0.35rem; font-size: 1.2rem;">Hall Delivery Details</h2>
+      <p style="margin: 0 0 1rem; color: var(--text-muted); font-size: 0.84rem;">
+        Link a booked ticket or enter your hall seat manually.
+      </p>
+
+      {% if user_bookings %}
+        <div class="form-group">
+          <label for="snack-booking-select">Select Your Booked Ticket (Optional)</label>
+          <select id="snack-booking-select" class="select-field">
+            <option value="">-- Enter hall details manually --</option>
+            {% for b in user_bookings %}
+              <option
+                value="{{ b.booking_id }}"
+                data-city="{{ b.city }}"
+                data-theater="{{ b.theater }}"
+                data-screen="{{ b.screen }}"
+                data-seats="{{ b.seats|join(', ') }}"
+                data-movie="{{ b.movie_title }}"
+                {% if selected_booking and selected_booking.booking_id == b.booking_id %}selected{% endif %}
+              >
+                {{ b.booking_code }} &bull; {{ b.movie_title }} ({{ b.seats|join(', ') }})
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      {% endif %}
+
+      <input type="hidden" id="snack-movie-title" name="movie_title" value="{{ selected_booking.movie_title if selected_booking else '' }}" />
+
+      <div class="form-group">
+        <label for="snack-city">City</label>
+        <select id="snack-city" name="city" class="select-field" required>
+          {% set default_city = selected_booking.city if selected_booking else (current_user.city if current_user else 'Mumbai') %}
+          {% for c in cities %}
+            <option value="{{ c }}" {% if default_city == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="snack-theater">Theater</label>
+        <input
+          id="snack-theater"
+          name="theater"
+          type="text"
+          class="input-field"
+          required
+          value="{{ selected_booking.theater if selected_booking else '' }}"
+          placeholder="e.g. PVR ICON: Phoenix Palladium"
+        />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem;">
+        <div class="form-group">
+          <label for="snack-screen">Screen / Hall</label>
+          <input
+            id="snack-screen"
+            name="screen"
+            type="text"
+            class="input-field"
+            value="{{ selected_booking.screen if selected_booking else 'Audi 1' }}"
+            placeholder="e.g. IMAX Laser"
+          />
+        </div>
+        <div class="form-group">
+          <label for="snack-seat">Seat Number(s)</label>
+          <input
+            id="snack-seat"
+            name="seat_number"
+            type="text"
+            class="input-field"
+            required
+            value="{{ selected_booking.seats|join(', ') if selected_booking else '' }}"
+            placeholder="e.g. D5, D6"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="snack-slot">Delivery Timing</label>
+        <select id="snack-slot" name="delivery_slot" class="select-field">
+          <option value="During Interval">During Interval</option>
+          <option value="Before Show Starts">Before Show Starts</option>
+          <option value="Right Now (In Hall)">Right Now (In Hall)</option>
+        </select>
+      </div>
+
+      <div class="summary-line">
+        <span>Items Selected</span>
+        <span id="snack-total-items">0</span>
+      </div>
+      <div class="summary-total">
+        <span>Order Total</span>
+        <span id="snack-total-amount">&#8377;0</span>
+      </div>
+
+      <div style="margin-top: 1.15rem;">
+        {% if current_user %}
+          <button type="submit" id="submit-snack-btn" class="btn btn-primary" style="width: 100%;" disabled>
+            Order Snacks to Hall Seat
+          </button>
+        {% else %}
+          <a class="btn btn-gold" style="width: 100%;" href="{{ url_for('login', next=url_for('hall_snacks')) }}">
+            Sign In to Order Snacks
+          </a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</form>
+
+{% if current_user %}
+  <section id="my-snack-orders" style="margin-bottom: 3rem;">
+    <div class="section-header">
+      <h2 class="section-title">My Hall Snack Orders</h2>
+      <span class="section-sub">{{ snack_orders|length }} order{{ '' if snack_orders|length == 1 else 's' }}</span>
+    </div>
+
+    {% if snack_orders %}
+      <div style="display: grid; gap: 0.9rem;">
+        {% for o in snack_orders %}
+          <div class="booking-item">
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                <strong>{{ o.order_code }}</strong>
+                <span class="status-badge {% if o.status == 'DELIVERED' %}status-confirmed{% else %}meta-chip rating{% endif %}">
+                  {{ o.status }}
+                </span>
+                <span class="meta-chip">{{ o.delivery_slot }}</span>
+              </div>
+              <div style="color: var(--text-secondary); font-size: 0.88rem; margin-top: 0.35rem;">
+                {{ o.theater }}, {{ o.city }} ({{ o.screen }}) &bull; Seat: <strong style="color: var(--gold);">{{ o.seat_number }}</strong>
+              </div>
+              <div style="color: var(--text-primary); font-size: 0.88rem; margin-top: 0.25rem;">
+                {% for it in o['items'] %}{{ it.qty }}&times; {{ it.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+                &bull; <strong style="color: var(--gold);">&#8377;{{ o.total_amount }}</strong>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p style="margin: 0;">You haven't placed any in-hall snack orders yet.</p>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}
+{% endblock %}

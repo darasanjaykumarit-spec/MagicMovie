@@ -1,0 +1,33 @@
+{% macro render_poster(movie, tall=false) %}
+{% set p = movie.palette or ['#1c2541', '#e53955', '#f5c451'] %}
+<div class="poster-art {% if tall %}tall{% endif %}" style="background: linear-gradient(155deg, {{ p[0] }}, #090b12 88%);">
+  {% if movie.thumbnail %}
+    <img
+      src="{{ movie.thumbnail }}"
+      alt="{{ movie.title }} poster thumbnail"
+      class="poster-img"
+      loading="lazy"
+      onerror="this.style.display='none';"
+    />
+  {% endif %}
+  <div class="poster-scrim" aria-hidden="true"></div>
+
+  <div class="poster-top-bar">
+    {% if movie.status == 'upcoming' %}
+      <span class="upcoming-pill">Coming Soon</span>
+    {% else %}
+      <span></span>
+    {% endif %}
+    {% if movie.rating %}
+      <span class="meta-chip rating" style="backdrop-filter: blur(6px); background: rgba(7,9,15,0.75);">
+        &#9733; {{ movie.rating }}
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="poster-overlay">
+    <span class="meta-chip" style="background: rgba(7,9,15,0.78); color: #fff;">{{ movie.genre }}</span>
+    <span class="poster-cert">{{ movie.certificate }} &bull; {{ movie.language }}</span>
+  </div>
+</div>
+{% endmacro %}

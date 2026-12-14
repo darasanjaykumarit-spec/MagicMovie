@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "partials/poster_art.html" import render_poster %}
+
+{% block title %}Upcoming Movies | Movie Magic{% endblock %}
+
+{% block content %}
+<section style="margin-top: 2rem;">
+  <span class="hero-eyebrow">&#9733; Coming Soon to Theaters</span>
+  <h1 class="hero-title" style="font-size: 2.1rem; margin-bottom: 0.4rem;">Upcoming Releases</h1>
+  <p class="hero-desc">
+    Explore upcoming premieres across cities and subscribe to instant SNS release alerts so you never miss opening-day seats.
+  </p>
+</section>
+
+<section class="filter-panel">
+  <form class="filter-form" method="get" action="{{ url_for('upcoming') }}">
+    <input
+      type="text"
+      name="q"
+      class="input-field"
+      value="{{ search_query }}"
+      placeholder="Search upcoming titles, cast, or directors..."
+      aria-label="Search upcoming movies"
+    />
+
+    <select name="city" class="select-field" aria-label="Filter upcoming movies by city">
+      <option value="">All Release Cities</option>
+      {% for city in cities %}
+        <option value="{{ city }}" {% if active_city|lower == city|lower %}selected{% endif %}>{{ city }}</option>
+      {% endfor %}
+    </select>
+
+    {% if active_genre %}
+      <input type="hidden" name="genre" value="{{ active_genre }}" />
+    {% endif %}
+
+    <div style="display: flex; gap: 0.5rem;">
+      <button type="submit" class="btn btn-primary">Filter Upcoming</button>
+      {% if active_city or active_genre or search_query %}
+        <a href="{{ url_for('upcoming') }}" class="btn btn-outline">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <div class="genre-pills">
+    <a class="genre-pill {% if not active_genre %}active{% endif %}"
+       href="{{ url_for('upcoming', city=active_city, q=search_query) }}">All Genres</a>
+    {% for genre in genres %}
+      <a class="genre-pill {% if active_genre|lower == genre|lower %}active{% endif %}"
+         href="{{ url_for('upcoming', city=active_city, genre=genre, q=search_query) }}">{{ genre }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if upcoming_movies %}
+  <div class="movies-grid">
+    {% for movie in upcoming_movies %}
+      <article class="movie-card">
+        <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">
+          {{ render_poster(movie) }}
+        </a>
+        <div class="movie-body">
+          <div class="movie-top">
+            <h3 class="movie-title">
+              <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=active_city) }}">{{ movie.title }}</a>
+            </h3>
+          </div>
+
+          <p class="movie-meta" style="color: var(--gold); font-weight: 600;">
+            {{ movie.release_label }} &bull; Dir. {{ movie.director }}
+          </p>
+          <p class="movie-desc">{{ movie.description }}</p>
+
+          <div class="showtime-pills">
+            {% for city in movie.cities %}
+              <span class="showtime-pill">{{ city }}</span>
+            {% endfor %}
+          </div>
+
+          <div class="movie-footer">
+            <div style="display: flex; gap: 0.45rem; align-items: center;">
+              <a class="btn btn-outline btn-sm" href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}">Details</a>
+              {% if movie.trailer_id %}
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm watch-trailer-btn"
+                  data-trailer-id="{{ movie.trailer_id }}"
+                  data-trailer-url="{{ movie.trailer_url }}"
+                  data-movie-title="{{ movie.title }}"
+                >
+                  &#9654; Trailer
+                </button>
+              {% endif %}
+            </div>
+            {% if movie.movie_id in user_alerts %}
+              <span class="meta-chip" style="border-color: rgba(46,196,182,0.45); color: #8bf0e5;">&#10003; Alert Set</span>
+            {% else %}
+              <form method="post" action="{{ url_for('notify_upcoming', movie_id=movie.movie_id) }}" style="margin: 0;">
+                <input type="hidden" name="next" value="{{ url_for('upcoming', city=active_city, genre=active_genre, q=search_query) }}" />
+                <button type="submit" class="btn btn-gold btn-sm">Notify Me</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3 style="margin-top: 0;">No upcoming movies match your filters</h3>
+    <a class="btn btn-primary" href="{{ url_for('upcoming') }}">View All Upcoming</a>
+  </div>
+{% endif %}
+{% endblock %}

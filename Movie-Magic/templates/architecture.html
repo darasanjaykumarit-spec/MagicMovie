@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}AWS Cloud Architecture | Movie Magic{% endblock %}
+
+{% block content %}
+<section style="margin-top: 2rem;">
+  <span class="hero-eyebrow">Cloud Architecture &amp; Deployment</span>
+  <h1 class="hero-title" style="font-size: 2.1rem;">Movie Magic AWS Blueprint</h1>
+  <p class="hero-desc">
+    Designed for seamless local testing (<code>STORAGE_MODE=local</code>) and instant AWS production deployment (<code>STORAGE_MODE=aws</code>) using boto3 and an EC2 IAM Role.
+  </p>
+
+  <div class="arch-grid">
+    <div class="arch-card">
+      <h3>1. Amazon EC2 + Gunicorn + Nginx</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">
+        Nginx terminates public HTTP/HTTPS traffic on port 80 and reverse-proxies requests to Gunicorn worker processes running Flask on <code>127.0.0.1:5000</code>.
+      </p>
+    </div>
+
+    <div class="arch-card">
+      <h3>2. Amazon DynamoDB (3 Tables)</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">
+        <code>MovieMagic_Users</code> (PK: <code>email</code>), <code>MovieMagic_Movies</code> (PK: <code>movie_id</code> with atomic conditional seat updates), and <code>MovieMagic_Bookings</code> (PK: <code>booking_id</code>, GSI: <code>user_email-index</code>).
+      </p>
+    </div>
+
+    <div class="arch-card">
+      <h3>3. Amazon SNS Confirmations</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">
+        Every confirmed reservation triggers <code>sns.publish()</code> to the configured SNS Topic ARN, dispatching instant booking receipts without blocking the web request.
+      </p>
+    </div>
+
+    <div class="arch-card">
+      <h3>4. Least-Privilege IAM Role</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem;">
+        Attached directly to the EC2 instance profile — grants scoped <code>dynamodb:*Item</code> / <code>Scan</code> / <code>Query</code> on Movie Magic tables and <code>sns:Publish</code> on the confirmation topic. Zero static access keys!
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
